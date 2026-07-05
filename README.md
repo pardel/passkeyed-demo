@@ -34,8 +34,8 @@ JavaScript dependency. Invitations are stateless signed tokens
 
 ## Running it
 
-The gem is referenced by path (`gem "passkeyed", path: "../passkeyed"`), so
-keep the two repos side by side.
+The [`passkeyed`](https://rubygems.org/gems/passkeyed) gem is pulled from
+RubyGems, so this repo runs on its own.
 
 ```sh
 bundle install

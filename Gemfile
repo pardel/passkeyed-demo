@@ -61,5 +61,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-# Companion gem (local path during development)
-gem "passkeyed", path: "../passkeyed"
+# Companion gem — https://rubygems.org/gems/passkeyed
+gem "passkeyed", "~> 0.1"
