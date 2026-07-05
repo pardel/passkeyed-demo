@@ -1,0 +1,9 @@
+# The admin has no passkey in fixtures (a passkey's private key lives on a
+# real device); tests that need an admin session sign in via an invitation
+# link, exactly as a passkey-less user would.
+admin:
+  email: admin@example.test
+  admin: true
+
+member:
+  email: member@example.test

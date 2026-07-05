@@ -1,0 +1,18 @@
+<% content_for :title, "Passkeyed Demo — passwordless sign-in" %>
+
+<section class="text-center">
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Sign in with a passkey</h1>
+  <p class="mx-auto mt-4 max-w-xl text-slate-600">
+    No passwords. A passkey is a key pair created for this site: the private key
+    stays in your device, the server keeps only the public half, and sign-in
+    cannot be phished. This demo is powered by the
+    <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm">passkeyed</code> gem.
+  </p>
+
+  <div class="mt-8 flex justify-center gap-3">
+    <%= link_to "Create an account", sign_up_path,
+          class: "rounded-md bg-slate-900 px-5 py-2.5 text-white hover:bg-slate-700" %>
+    <%= link_to "Sign in", sign_in_path,
+          class: "rounded-md border border-slate-300 px-5 py-2.5 hover:bg-slate-100" %>
+  </div>
+</section>

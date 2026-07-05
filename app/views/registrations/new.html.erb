@@ -1,0 +1,35 @@
+<% content_for :title, "Create an account" %>
+
+<section class="mx-auto max-w-md">
+  <h1 class="text-2xl font-semibold tracking-tight">Create an account</h1>
+  <p class="mt-2 text-sm text-slate-600">
+    We only need an email to identify the account. You will add a passkey on the
+    next screen.
+  </p>
+
+  <%= form_with model: @user, url: registration_path, class: "mt-6 space-y-4" do |form| %>
+    <% if @user.errors.any? %>
+      <div class="rounded-md bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <%= pluralize(@user.errors.count, "error") %> stopped this account from being created:
+        <ul class="mt-1 list-disc pl-5">
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :email, class: "block text-sm font-medium" %>
+      <%= form.email_field :email, required: true, autofocus: true, autocomplete: "username",
+            class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2" %>
+    </div>
+
+    <%= form.submit "Create account",
+          class: "w-full cursor-pointer rounded-md bg-slate-900 px-4 py-2.5 text-white hover:bg-slate-700" %>
+  <% end %>
+
+  <p class="mt-4 text-center text-sm text-slate-600">
+    Already have an account? <%= link_to "Sign in", sign_in_path, class: "underline" %>
+  </p>
+</section>

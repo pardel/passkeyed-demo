@@ -1,0 +1,30 @@
+<% content_for :title, "Sign in" %>
+
+<section class="mx-auto max-w-md text-center">
+  <h1 class="text-2xl font-semibold tracking-tight">Sign in</h1>
+  <p class="mt-2 text-sm text-slate-600">
+    Use a passkey you have registered on this site. Your device will ask for the
+    fingerprint, face, or PIN that unlocks it.
+  </p>
+
+  <div class="mt-6"
+       data-controller="passkey"
+       data-passkey-conditional-value="true"
+       data-passkey-authentication-options-url-value="<%= session_options_path %>"
+       data-passkey-authentication-url-value="<%= session_path %>"
+       data-passkey-redirect-url-value="<%= dashboard_path %>">
+    <%# autocomplete="username webauthn" lets the browser offer passkeys
+        through autofill (conditional UI) without pressing the button. %>
+    <input type="text" autocomplete="username webauthn" placeholder="you@example.com"
+           class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm">
+    <button data-action="passkey#authenticate"
+            class="mt-3 w-full cursor-pointer rounded-md bg-slate-900 px-4 py-2.5 text-white hover:bg-slate-700">
+      Sign in with a passkey
+    </button>
+    <p data-passkey-target="error" role="alert" class="mt-3 text-sm text-rose-600"></p>
+  </div>
+
+  <p class="mt-4 text-sm text-slate-600">
+    No account yet? <%= link_to "Create one", sign_up_path, class: "underline" %>
+  </p>
+</section>

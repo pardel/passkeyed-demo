@@ -1,0 +1,71 @@
+<% content_for :title, "Dashboard" %>
+
+<section>
+  <h1 class="text-2xl font-semibold tracking-tight">Hello, <%= current_user.email %></h1>
+  <p class="mt-1 text-sm text-slate-600">Signed in with a passkey. Manage your passkeys below.</p>
+
+  <div class="mt-8 rounded-lg border border-slate-200 bg-white p-5">
+    <h2 class="font-medium">Add a passkey</h2>
+    <p class="mt-1 text-sm text-slate-600">
+      Register this device, or a phone or security key, so you can sign in with it.
+    </p>
+
+    <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center"
+         data-controller="passkey"
+         data-passkey-registration-options-url-value="<%= options_passkeys_path %>"
+         data-passkey-registration-url-value="<%= passkeys_path %>"
+         data-passkey-redirect-url-value="<%= dashboard_path %>">
+      <input type="text" data-passkey-target="nickname" placeholder="Name this passkey (e.g. Work laptop)"
+             class="w-full rounded-md border border-slate-300 px-3 py-2 sm:max-w-xs">
+      <button data-action="passkey#register"
+              class="cursor-pointer rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-700">
+        Add a passkey
+      </button>
+    </div>
+    <p data-passkey-target="error" role="alert" class="mt-2 text-sm text-rose-600"></p>
+  </div>
+
+  <div class="mt-8">
+    <h2 class="font-medium">Your passkeys</h2>
+
+    <% if @passkeys.empty? %>
+      <p class="mt-2 rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        You have no passkeys yet. Add one above so you can sign in next time.
+      </p>
+    <% else %>
+      <ul class="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+        <% @passkeys.each do |passkey| %>
+          <li class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="font-medium">
+                <%= passkey.nickname.presence || "Unnamed passkey" %>
+                <% unless passkey.backed_up.nil? %>
+                  <span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-normal text-slate-600">
+                    <%= passkey.backed_up ? "Synced" : "Device-bound" %>
+                  </span>
+                <% end %>
+              </p>
+              <p class="text-xs text-slate-500">
+                Added <%= passkey.created_at.to_fs(:long) %><% if passkey.last_used_at %> ·
+                Last used <%= passkey.last_used_at.to_fs(:long) %><% end %>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <%= form_with url: passkey_path(passkey), method: :patch, class: "flex items-center gap-2" do |form| %>
+                <%= form.text_field :nickname, value: passkey.nickname, placeholder: "Rename",
+                      class: "rounded-md border border-slate-300 px-2 py-1 text-sm" %>
+                <%= form.submit "Save",
+                      class: "cursor-pointer rounded-md border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100" %>
+              <% end %>
+
+              <%= button_to "Remove", passkey_path(passkey), method: :delete,
+                    form: { data: { turbo_confirm: "Remove this passkey?" } },
+                    class: "cursor-pointer rounded-md bg-rose-600 px-3 py-1 text-sm text-white hover:bg-rose-500" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</section>

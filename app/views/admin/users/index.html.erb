@@ -1,0 +1,47 @@
+<% content_for :title, "Admin — Users" %>
+
+<section>
+  <h1 class="text-2xl font-semibold tracking-tight">Users</h1>
+  <p class="mt-1 text-sm text-slate-600">
+    Invite someone by email, then share their invitation link — following it
+    lets them set up the passkey they'll sign in with.
+  </p>
+
+  <div class="mt-6 rounded-lg border border-slate-200 bg-white p-5">
+    <h2 class="font-medium">Invite a user</h2>
+    <%= form_with url: admin_invitations_path, class: "mt-3 flex flex-col gap-3 sm:flex-row" do |form| %>
+      <%= form.email_field :email, required: true, placeholder: "colleague@example.com",
+            class: "w-full rounded-md border border-slate-300 px-3 py-2 sm:max-w-xs" %>
+      <%= form.submit "Create invitation",
+            class: "cursor-pointer rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-700" %>
+    <% end %>
+  </div>
+
+  <ul class="mt-6 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+    <% @users.each do |user| %>
+      <li class="px-5 py-4">
+        <p class="font-medium">
+          <%= user.email %>
+          <% if user.admin? %>
+            <span class="ml-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-normal text-indigo-700">Admin</span>
+          <% end %>
+        </p>
+        <p class="text-xs text-slate-500">
+          Joined <%= user.created_at.to_fs(:long) %> ·
+          <%= pluralize(user.passkeyed_credentials.size, "passkey") %>
+        </p>
+
+        <% if user.passkeyed_credentials.none? %>
+          <div class="mt-2">
+            <label class="text-xs text-slate-500">
+              Invitation link — valid for 7 days, stops working once a passkey is set:
+            </label>
+            <input readonly onclick="this.select()"
+                   value="<%= invitation_url(user.generate_token_for(:invitation)) %>"
+                   class="mt-1 w-full rounded-md border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs">
+          </div>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>
